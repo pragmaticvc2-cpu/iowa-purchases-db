@@ -1,0 +1,40 @@
+{
+  "title": "Iowa Liquor Sales, 2024",
+  "publisher": "State of Iowa, Alcohol Operations Bureau",
+  "url": "https://data.iowa.gov/catalog/dataset/1261",
+  "download": "https://idh-be.iowa.gov/api/v1/datasets/1261/rows.csv",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-12-22",
+  "first_day": "2024-01-01",
+  "last_day": "2024-12-31",
+  "rows": 2590975,
+  "archive_sha256": "4d2e3af3ab9a658f4b026a7e8842f0c09e139e7811a0e6e363b1f4e853133d29",
+  "parts": [
+    {
+      "name": "iowa_liquor_sales_2024_1261_rows_part_0001.csv",
+      "sha256": "cba3471ae3be1f6014dfdd6c6824e59e08501a7860533025a3eba14c877515af",
+      "rows": 491044
+    },
+    {
+      "name": "iowa_liquor_sales_2024_1261_rows_part_0002.csv",
+      "sha256": "4e09adea620203bfc13dc76bc8a3e4d33733f0a5ebac1c22f7a447a02c91f11e",
+      "rows": 432726
+    },
+    {
+      "name": "iowa_liquor_sales_2024_1261_rows_part_0003.csv",
+      "sha256": "c2c9b4446854deea6220e4dfa5b4f1c6bd98683b05330140ff07d1fed73e8dcd",
+      "rows": 550702
+    },
+    {
+      "name": "iowa_liquor_sales_2024_1261_rows_part_0004.csv",
+      "sha256": "d3c308507d718889b91a0cb2afa9388c777475182dd53971000b401f7650d7f1",
+      "rows": 493696
+    },
+    {
+      "name": "iowa_liquor_sales_2024_1261_rows_part_0005.csv",
+      "sha256": "b47633f93696f4d67a5ecdc855b09198236b1c2076748e4bd32a8d9c5a805fc8",
+      "rows": 622807
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "Самые тяжёлые запросы проекта по суммарному времени": [
+    {
+      "calls": 1,
+      "total_ms": "3025.34",
+      "mean_ms": "3025.34",
+      "rows": 23215,
+      "statement": "REFRESH MATERIALIZED VIEW iowa.mv_store_month"
+    },
+    {
+      "calls": 2,
+      "total_ms": "2956.56",
+      "mean_ms": "1478.28",
+      "rows": 0,
+      "statement": "CREATE INDEX ix_line_product_day ON iowa.purchase_line (product_id, ordered_on)"
+    },
+    {
+      "calls": 2,
+      "total_ms": "2735.39",
+      "mean_ms": "1367.70",
+      "rows": 0,
+      "statement": "-- Каждый индекс ускоряет свой отбор. Первичные ключи сохраняются и в замерах «до». CREATE INDEX ix_line_site_day ON iowa.purchase_line (site_id, ordered_on)"
+    },
+    {
+      "calls": 2,
+      "total_ms": "2638.92",
+      "mean_ms": "1319.46",
+      "rows": 2,
+      "statement": "SELECT count(*) AS rows, count(*)-count(DISTINCT line_id) AS duplicates, min(ordered_on) AS first_day, max(ordered_on) AS last_day, sum(amount_usd) AS net_usd, count(*) FILTER (WHE"
+    },
+    {
+      "calls": 1,
+      "total_ms": "1876.76",
+      "mean_ms": "1876.76",
+      "rows": 23215,
+      "statement": "CREATE MATERIALIZED VIEW iowa.mv_store_month AS SELECT s.store_no, date_trunc($1, l.ordered_on)::date AS month, count(*) AS lines, sum(CASE WHEN l.bottles >= $2 THEN l.amount_usd E"
+    },
+    {
+      "calls": 2,
+      "total_ms": "1641.28",
+      "mean_ms": "820.64",
+      "rows": 0,
+      "statement": "CREATE INDEX ix_line_day ON iowa.purchase_line (ordered_on)"
+    },
+    {
+      "calls": 2,
+      "total_ms": "931.34",
+      "mean_ms": "465.67",
+      "rows": 6,
+      "statement": "WITH vendors AS ( SELECT p.vendor_no, sum(l.amount_usd) AS purchases_usd FROM iowa.purchase_line l JOIN iowa.product p USING (product_id) WHERE l.bottles > $1 GROUP BY p.vendor_no "
+    },
+    {
+      "calls": 2,
+      "total_ms": "488.81",
+      "mean_ms": "244.40",
+      "rows": 0,
+      "statement": "CREATE INDEX ix_line_returns ON iowa.purchase_line (product_id) INCLUDE (bottles, amount_usd) WHERE bottles < 0"
+    }
+  ],
+  "Наиболее частые запросы": [
+    {
+      "calls": 6,
+      "mean_ms": "0.05",
+      "statement": "SELECT amount_usd FROM iowa.purchase_line WHERE line_id=$1"
+    },
+    {
+      "calls": 6,
+      "mean_ms": "0.02",
+      "statement": "SELECT count(*) AS n FROM iowa.audit_log WHERE line_id=$1"
+    },
+    {
+      "calls": 4,
+      "mean_ms": "38.94",
+      "statement": "SELECT c.name, sum(l.liters) AS net_liters, sum(l.amount_usd) AS net_usd FROM iowa.purchase_line l JOIN iowa.store_site s USING (site_id) JOIN iowa.product p USING (product_id) JOI"
+    },
+    {
+      "calls": 4,
+      "mean_ms": "33.09",
+      "statement": "SELECT count(DISTINCT s.store_no) AS stores, count(*) AS lines, sum(l.amount_usd) AS net_usd FROM iowa.purchase_line l JOIN iowa.store_site s USING (site_id) WHERE l.ordered_on=DAT"
+    },
+    {
+      "calls": 4,
+      "mean_ms": "32.66",
+      "statement": "SELECT p.item_no, -sum(l.bottles) AS bottles_returned, -sum(l.amount_usd) AS returns_usd FROM iowa.purchase_line l JOIN iowa.product p USING (product_id) WHERE l.bottles < $1 GROUP"
+    },
+    {
+      "calls": 4,
+      "mean_ms": "31.77",
+      "statement": "SELECT p.category_code, c.name, sum(l.amount_usd) AS net_usd FROM iowa.town t JOIN iowa.store_site s USING (town_id) JOIN iowa.purchase_line l USING (site_id) JOIN iowa.product p U"
+    },
+    {
+      "calls": 4,
+      "mean_ms": "29.04",
+      "statement": "SELECT date_trunc($1,l.ordered_on)::date AS month, sum(l.bottles) AS net_bottles, sum(l.amount_usd) AS net_usd FROM iowa.purchase_line l JOIN iowa.product p USING (product_id) WHER"
+    },
+    {
+      "calls": 3,
+      "mean_ms": "156.61",
+      "statement": "SELECT count(*) AS n FROM iowa.purchase_line"
+    }
+  ],
+  "Использование и размер индексов основной таблицы": [
+    {
+      "indexrelname": "ix_line_day",
+      "idx_scan": 7,
+      "idx_tup_read": 2709693,
+      "bytes": 18112512
+    },
+    {
+      "indexrelname": "ix_line_product_day",
+      "idx_scan": 32,
+      "idx_tup_read": 235,
+      "bytes": 29040640
+    },
+    {
+      "indexrelname": "ix_line_returns",
+      "idx_scan": 2,
+      "idx_tup_read": 5966,
+      "bytes": 114688
+    },
+    {
+      "indexrelname": "ix_line_site_day",
+      "idx_scan": 24,
+      "idx_tup_read": 3387,
+      "bytes": 19415040
+    },
+    {
+      "indexrelname": "purchase_line_pkey",
+      "idx_scan": 23,
+      "idx_tup_read": 5181981,
+      "bytes": 116113408
+    }
+  ],
+  "Таблицы, их индексы и общий объём на диске": [
+    {
+      "relname": "purchase_line",
+      "table_bytes": 204767232,
+      "index_bytes": 182796288,
+      "total_bytes": 387563520
+    },
+    {
+      "relname": "mv_store_month",
+      "table_bytes": 1826816,
+      "index_bytes": 745472,
+      "total_bytes": 2572288
+    },
+    {
+      "relname": "product",
+      "table_bytes": 565248,
+      "index_bytes": 737280,
+      "total_bytes": 1302528
+    },
+    {
+      "relname": "store_site",
+      "table_bytes": 262144,
+      "index_bytes": 352256,
+      "total_bytes": 614400
+    },
+    {
+      "relname": "store",
+      "table_bytes": 188416,
+      "index_bytes": 65536,
+      "total_bytes": 253952
+    },
+    {
+      "relname": "town",
+      "table_bytes": 65536,
+      "index_bytes": 73728,
+      "total_bytes": 139264
+    },
+    {
+      "relname": "vendor",
+      "table_bytes": 49152,
+      "index_bytes": 16384,
+      "total_bytes": 65536
+    },
+    {
+      "relname": "import_batch",
+      "table_bytes": 16384,
+      "index_bytes": 32768,
+      "total_bytes": 49152
+    },
+    {
+      "relname": "county",
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    },
+    {
+      "relname": "audit_log",
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    },
+    {
+      "relname": "category",
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    }
+  ]
+}

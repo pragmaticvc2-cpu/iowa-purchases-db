@@ -1,0 +1,13 @@
+{
+  "server": "17.11",
+  "dump_format": "pg_dump -Fc",
+  "bytes": 26528556,
+  "dump_sha256": "cb822d41d410767f7e584d6bade2540a656fcd801d2538e145c78c510b570e68",
+  "restore": "pg_restore --exit-on-error --single-transaction",
+  "rows": 2590975,
+  "store_months": 23215,
+  "net_usd": "447235413.62",
+  "checks_file_identical": true,
+  "roles_tested": 10,
+  "queries_tested": 8
+}

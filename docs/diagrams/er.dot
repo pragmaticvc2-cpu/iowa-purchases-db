@@ -1,0 +1,21 @@
+digraph Iowa {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.32, ranksep=0.45, pad=0.18];
+  node [shape=box, margin=0, fontname="Arial", fontsize=13, color="#8295A1", penwidth=1.1];
+  edge [color="#496577", arrowsize=0.65];
+  county [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Округ</B></TD></TR><TR><TD ALIGN="LEFT">county</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK fips</FONT></TD></TR></TABLE>>];
+  town [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Город в округе</B></TD></TR><TR><TD ALIGN="LEFT">town</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK town_id · FK county_fips</FONT></TD></TR></TABLE>>];
+  store [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Магазин</B></TD></TR><TR><TD ALIGN="LEFT">store</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK store_no</FONT></TD></TR></TABLE>>];
+  store_site [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Адрес и имя в записи</B></TD></TR><TR><TD ALIGN="LEFT">store_site</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK site_id · FK store_no, town_id</FONT></TD></TR></TABLE>>];
+  category [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Категория</B></TD></TR><TR><TD ALIGN="LEFT">category</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK category_code</FONT></TD></TR></TABLE>>];
+  vendor [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Поставщик</B></TD></TR><TR><TD ALIGN="LEFT">vendor</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK vendor_no</FONT></TD></TR></TABLE>>];
+  product [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#EFF5F9" ALIGN="LEFT"><B>Вариант товара</B></TD></TR><TR><TD ALIGN="LEFT">product</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK product_id · FK category_code, vendor_no</FONT></TD></TR></TABLE>>];
+  import_batch [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F5ECDD" ALIGN="LEFT"><B>Партия загрузки</B></TD></TR><TR><TD ALIGN="LEFT">import_batch</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK batch_id</FONT></TD></TR></TABLE>>];
+  purchase_line [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#D6E8EF" ALIGN="LEFT"><B>Позиция операции</B></TD></TR><TR><TD ALIGN="LEFT">purchase_line</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK line_id · FK site_id, product_id, batch_id</FONT></TD></TR></TABLE>>];
+  audit_log [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F5ECDD" ALIGN="LEFT"><B>История правок</B></TD></TR><TR><TD ALIGN="LEFT">audit_log</TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">PK event_id · номер позиции без FK</FONT></TD></TR></TABLE>>];
+  county -> town; town -> store_site; store -> store_site;
+  vendor -> product; category -> product;
+  store_site -> purchase_line; product -> purchase_line; import_batch -> purchase_line;
+  purchase_line -> audit_log [style=dashed, label=" триггер", fontname="Arial", fontsize=11];
+  {rank=same; town; store; vendor; category}
+  {rank=same; store_site; product; import_batch}
+}

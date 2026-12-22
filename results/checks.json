@@ -1,0 +1,366 @@
+{
+  "source": {
+    "source_rows": 2590975,
+    "negative_lines": 2983,
+    "zero_bottles": 0,
+    "identifier_sign_differences": 24,
+    "missing_state_bottle_cost": 2590975,
+    "missing_state_bottle_retail": 2590975,
+    "missing_store_address": 422,
+    "matched_store_months": 23215
+  },
+  "database": {
+    "rows": 2590975,
+    "duplicates": 0,
+    "first_day": "2024-01-01",
+    "last_day": "2024-12-31",
+    "net_usd": "447235413.62",
+    "negative_lines": 2983
+  },
+  "tables": {
+    "county": 99,
+    "town": 483,
+    "store": 2162,
+    "store_site": 2188,
+    "category": 48,
+    "vendor": 239,
+    "product": 5562,
+    "purchase_line": 2590975,
+    "import_batch": 1,
+    "audit_log": 0
+  },
+  "transactions": {
+    "ошибка": "Дата 2023-12-31 вне периода партии 1",
+    "SQLSTATE": "23514",
+    "сумма после отката": "432",
+    "аудит": "поправка оператора и запись журнала откатились вместе"
+  },
+  "rights": [
+    {
+      "role": "iowa_analyst",
+      "query": "SELECT * FROM iowa.mv_store_month LIMIT 1",
+      "allowed": true
+    },
+    {
+      "role": "iowa_analyst",
+      "query": "SELECT iowa.store_net('2191',date '2024-01-01')",
+      "allowed": true
+    },
+    {
+      "role": "iowa_analyst",
+      "query": "SELECT * FROM iowa.purchase_line LIMIT 1",
+      "allowed": false
+    },
+    {
+      "role": "iowa_operator",
+      "query": "SELECT * FROM iowa.v_operation LIMIT 1",
+      "allowed": true
+    },
+    {
+      "role": "iowa_operator",
+      "query": "SELECT * FROM iowa.audit_log LIMIT 1",
+      "allowed": false
+    },
+    {
+      "role": "iowa_auditor",
+      "query": "SELECT * FROM iowa.audit_log LIMIT 1",
+      "allowed": true
+    },
+    {
+      "role": "iowa_auditor",
+      "query": "DELETE FROM iowa.purchase_line WHERE false",
+      "allowed": false
+    },
+    {
+      "role": "iowa_admin",
+      "query": "UPDATE iowa.purchase_line SET liters=liters WHERE false",
+      "allowed": true
+    },
+    {
+      "role": "iowa_admin",
+      "query": "DELETE FROM iowa.audit_log WHERE false",
+      "allowed": false
+    },
+    {
+      "role": "iowa_admin",
+      "query": "UPDATE iowa.import_batch SET last_day=last_day WHERE false",
+      "allowed": false
+    }
+  ],
+  "audit_events": [
+    {
+      "operation": "INSERT",
+      "old_present": false,
+      "new_present": true
+    },
+    {
+      "operation": "UPDATE",
+      "old_present": true,
+      "new_present": true
+    },
+    {
+      "operation": "DELETE",
+      "old_present": true,
+      "new_present": false
+    }
+  ],
+  "refresh": {
+    "before": "116202.20",
+    "after_edit": "116202.20",
+    "after_refresh": "116203.20",
+    "after_rollback": "116202.20"
+  },
+  "repeat_import": "тот же снимок пропущен",
+  "queries": {
+    "Q1": {
+      "title": "Пять магазинов с наибольшей чистой суммой закупок за год",
+      "rows": 5,
+      "first": [
+        {
+          "store_no": "2633",
+          "latest_name": "HY-VEE #3 / BDI / DES MOINES",
+          "purchases_usd": "14425090.32",
+          "returns_usd": "15765.64",
+          "net_usd": "14409324.68"
+        },
+        {
+          "store_no": "4829",
+          "latest_name": "CENTRAL CITY 2",
+          "purchases_usd": "13610571.93",
+          "returns_usd": "351",
+          "net_usd": "13610220.93"
+        },
+        {
+          "store_no": "5916",
+          "latest_name": "ANOTHER ROUND / DEWITT",
+          "purchases_usd": "6574039.68",
+          "returns_usd": "12633.25",
+          "net_usd": "6561406.43"
+        },
+        {
+          "store_no": "2512",
+          "latest_name": "HY-VEE WINE AND SPIRITS #1 (1281) / IOWA CITY",
+          "purchases_usd": "5849152.85",
+          "returns_usd": "0",
+          "net_usd": "5849152.85"
+        },
+        {
+          "store_no": "3773",
+          "latest_name": "BENZ DISTRIBUTING",
+          "purchases_usd": "5159813.68",
+          "returns_usd": "2432.75",
+          "net_usd": "5157380.93"
+        }
+      ]
+    },
+    "Q2": {
+      "title": "Месяцы со снижением чистых закупок более чем на 20% относительно предыдущего",
+      "rows": 6608,
+      "first": [
+        {
+          "store_no": "010003",
+          "month": "2024-05-01",
+          "prev_usd": "13628.82",
+          "net_usd": "10545.78",
+          "fall_pct": "22.62"
+        },
+        {
+          "store_no": "010003",
+          "month": "2024-07-01",
+          "prev_usd": "12695.77",
+          "net_usd": "9367.08",
+          "fall_pct": "26.22"
+        },
+        {
+          "store_no": "010004",
+          "month": "2024-03-01",
+          "prev_usd": "14706.76",
+          "net_usd": "9206.52",
+          "fall_pct": "37.40"
+        },
+        {
+          "store_no": "010004",
+          "month": "2024-08-01",
+          "prev_usd": "13278.54",
+          "net_usd": "8477.88",
+          "fall_pct": "36.15"
+        },
+        {
+          "store_no": "010004",
+          "month": "2024-10-01",
+          "prev_usd": "10321.47",
+          "net_usd": "6507.29",
+          "fall_pct": "36.95"
+        }
+      ]
+    },
+    "Q3": {
+      "title": "Какие категории дали больше всего литров магазину 2191 за I квартал",
+      "rows": 43,
+      "first": [
+        {
+          "name": "AMERICAN VODKAS",
+          "net_liters": "2979.90",
+          "net_usd": "37225.22"
+        },
+        {
+          "name": "CANADIAN WHISKIES",
+          "net_liters": "1820.47",
+          "net_usd": "47588.47"
+        },
+        {
+          "name": "TENNESSEE WHISKIES",
+          "net_liters": "1450.87",
+          "net_usd": "42455.01"
+        },
+        {
+          "name": "SPICED RUM",
+          "net_liters": "1074.15",
+          "net_usd": "19498.18"
+        },
+        {
+          "name": "AMERICAN SCHNAPPS",
+          "net_liters": "996.62",
+          "net_usd": "10819.79"
+        }
+      ]
+    },
+    "Q4": {
+      "title": "Сколько магазинов и позиций было в реестре за 1 июля",
+      "rows": 1,
+      "first": [
+        {
+          "stores": 294,
+          "lines": 10146,
+          "net_usd": "2050918.62"
+        }
+      ]
+    },
+    "Q5": {
+      "title": "Пять товаров с наибольшей суммой возвратов",
+      "rows": 5,
+      "first": [
+        {
+          "item_no": "11788",
+          "bottles_returned": 528,
+          "returns_usd": "9013.50"
+        },
+        {
+          "item_no": "65013",
+          "bottles_returned": 1311,
+          "returns_usd": "8505.39"
+        },
+        {
+          "item_no": "936859",
+          "bottles_returned": 768,
+          "returns_usd": "8355.84"
+        },
+        {
+          "item_no": "38178",
+          "bottles_returned": 257,
+          "returns_usd": "7324.5"
+        },
+        {
+          "item_no": "10802",
+          "bottles_returned": 267,
+          "returns_usd": "7006.08"
+        }
+      ]
+    },
+    "Q6": {
+      "title": "Закупки и возвраты артикула 89470 по месяцам",
+      "rows": 12,
+      "first": [
+        {
+          "month": "2024-01-01",
+          "net_bottles": 77,
+          "net_usd": "2772"
+        },
+        {
+          "month": "2024-02-01",
+          "net_bottles": 73,
+          "net_usd": "2628"
+        },
+        {
+          "month": "2024-03-01",
+          "net_bottles": 97,
+          "net_usd": "3492"
+        },
+        {
+          "month": "2024-04-01",
+          "net_bottles": 63,
+          "net_usd": "2268"
+        },
+        {
+          "month": "2024-05-01",
+          "net_bottles": 65,
+          "net_usd": "2340"
+        }
+      ]
+    },
+    "Q7": {
+      "title": "Что закупали магазины округа Lee в первую неделю июля",
+      "rows": 40,
+      "first": [
+        {
+          "category_code": "1012100",
+          "name": "CANADIAN WHISKIES",
+          "net_usd": "11753.23"
+        },
+        {
+          "category_code": "1031100",
+          "name": "AMERICAN VODKAS",
+          "net_usd": "10422.90"
+        },
+        {
+          "category_code": "1022200",
+          "name": "100% AGAVE TEQUILA",
+          "net_usd": "9574.35"
+        },
+        {
+          "category_code": "1011400",
+          "name": "TENNESSEE WHISKIES",
+          "net_usd": "7649.17"
+        },
+        {
+          "category_code": "1011200",
+          "name": "STRAIGHT BOURBON WHISKIES",
+          "net_usd": "5417.70"
+        }
+      ]
+    },
+    "Q8": {
+      "title": "Доля трёх крупнейших поставщиков в положительных закупках",
+      "rows": 3,
+      "first": [
+        {
+          "vendor_no": "260",
+          "name": "DIAGEO AMERICAS",
+          "purchases_usd": "94758804.12",
+          "share_pct": "21.17"
+        },
+        {
+          "vendor_no": "421",
+          "name": "SAZERAC COMPANY  INC",
+          "purchases_usd": "69771926.76",
+          "share_pct": "15.59"
+        },
+        {
+          "vendor_no": "301",
+          "name": "FIFTH GENERATION INC",
+          "purchases_usd": "31707716.95",
+          "share_pct": "7.08"
+        }
+      ]
+    }
+  },
+  "example_january": {
+    "store_no": "2191",
+    "month": "2024-01-01",
+    "lines": 624,
+    "purchases_usd": "117109.80",
+    "returns_usd": "907.60",
+    "net_usd": "116202.20"
+  },
+  "server": "17.11"
+}

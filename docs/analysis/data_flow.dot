@@ -1,0 +1,18 @@
+digraph Flow {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.35, ranksep=0.4, pad=0.15];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=13, margin="0.15,0.10", color="#8295A1", fillcolor="#EFF5F9"];
+  edge [arrowsize=0.7, color="#496577", fontname="Arial", fontsize=10];
+  source [label="Штат Айова\n5 исходных CSV в ZIP"];
+  stage [label="Временная таблица incoming\nCOPY, сверка SHA-256 и числа строк"];
+  fact [label="Справочники и purchase_line\nсвязи, уникальность и период партии",fillcolor="#D6E8EF"];
+  view [label="v_operation\nдетали одной позиции"];
+  mart [label="mv_store_month\nитоги магазина за месяц"];
+  audit [label="audit_log\nстарое и новое значения"];
+  csv [label="pandas → CSV\nвыгрузка и независимая сверка"];
+  source -> stage -> fact;
+  fact -> view;
+  fact -> mart [label=" REFRESH"];
+  fact -> audit [label=" правки"];
+  mart -> csv;
+  {rank=same;view;mart;audit}
+}

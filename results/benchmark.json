@@ -1,0 +1,154 @@
+{
+  "server": "17.11",
+  "queries": {
+    "Q3": {
+      "title": "Какие категории дали больше всего литров магазину 2191 за I квартал",
+      "before": {
+        "ms": 147.843,
+        "shared_read": 25068,
+        "shared_hit": 5159,
+        "evicted": 15741,
+        "remaining_before_query": 0,
+        "scans": [
+          "Seq Scan purchase_line",
+          "Index Scan store_site_store_no_recorded_name_street_zip_code_town_id_key",
+          "Index Scan product_pkey",
+          "Index Scan category_pkey"
+        ],
+        "rows": 43
+      },
+      "after": {
+        "ms": 4.286,
+        "shared_read": 162,
+        "shared_hit": 5038,
+        "evicted": 576,
+        "remaining_before_query": 0,
+        "scans": [
+          "Index Scan store_site_store_no_recorded_name_street_zip_code_town_id_key",
+          "Bitmap Heap Scan purchase_line",
+          "Bitmap Index Scan ix_line_site_day",
+          "Index Scan product_pkey",
+          "Index Scan category_pkey"
+        ],
+        "rows": 43
+      }
+    },
+    "Q4": {
+      "title": "Сколько магазинов и позиций было в реестре за 1 июля",
+      "before": {
+        "ms": 97.519,
+        "shared_read": 25012,
+        "shared_hit": 224,
+        "evicted": 289,
+        "remaining_before_query": 0,
+        "scans": [
+          "Seq Scan purchase_line",
+          "Seq Scan store_site"
+        ],
+        "rows": 1
+      },
+      "after": {
+        "ms": 7.468,
+        "shared_read": 137,
+        "shared_hit": 0,
+        "evicted": 188,
+        "remaining_before_query": 0,
+        "scans": [
+          "Index Scan ix_line_day",
+          "Seq Scan store_site"
+        ],
+        "rows": 1
+      }
+    },
+    "Q5": {
+      "title": "Пять товаров с наибольшей суммой возвратов",
+      "before": {
+        "ms": 154.656,
+        "shared_read": 25049,
+        "shared_hit": 230,
+        "evicted": 223,
+        "remaining_before_query": 0,
+        "scans": [
+          "Seq Scan purchase_line",
+          "Seq Scan product"
+        ],
+        "rows": 5
+      },
+      "after": {
+        "ms": 2.713,
+        "shared_read": 77,
+        "shared_hit": 1,
+        "evicted": 147,
+        "remaining_before_query": 0,
+        "scans": [
+          "Index Only Scan ix_line_returns",
+          "Seq Scan product"
+        ],
+        "rows": 5
+      }
+    },
+    "Q6": {
+      "title": "Закупки и возвраты артикула 89470 по месяцам",
+      "before": {
+        "ms": 159.263,
+        "shared_read": 24989,
+        "shared_hit": 51,
+        "evicted": 260,
+        "remaining_before_query": 0,
+        "scans": [
+          "Seq Scan purchase_line",
+          "Index Scan product_item_no_label_vendor_no_category_code_pack_bottle_m_key"
+        ],
+        "rows": 12
+      },
+      "after": {
+        "ms": 1.331,
+        "shared_read": 103,
+        "shared_hit": 1,
+        "evicted": 87,
+        "remaining_before_query": 0,
+        "scans": [
+          "Index Scan product_item_no_label_vendor_no_category_code_pack_bottle_m_key",
+          "Bitmap Heap Scan purchase_line",
+          "Bitmap Index Scan ix_line_product_day"
+        ],
+        "rows": 12
+      }
+    },
+    "Q7": {
+      "title": "Что закупали магазины округа Lee в первую неделю июля",
+      "before": {
+        "ms": 114.17,
+        "shared_read": 25098,
+        "shared_hit": 1887,
+        "evicted": 200,
+        "remaining_before_query": 0,
+        "scans": [
+          "Seq Scan purchase_line",
+          "Seq Scan store_site",
+          "Bitmap Heap Scan town",
+          "Bitmap Index Scan town_county_fips_name_key",
+          "Index Scan product_pkey",
+          "Index Scan category_pkey"
+        ],
+        "rows": 40
+      },
+      "after": {
+        "ms": 13.039,
+        "shared_read": 618,
+        "shared_hit": 79,
+        "evicted": 113,
+        "remaining_before_query": 0,
+        "scans": [
+          "Index Scan ix_line_day",
+          "Seq Scan store_site",
+          "Bitmap Heap Scan town",
+          "Bitmap Index Scan town_county_fips_name_key",
+          "Seq Scan product",
+          "Index Scan category_pkey"
+        ],
+        "rows": 40
+      }
+    }
+  }
+}
